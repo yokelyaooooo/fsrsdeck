@@ -1,0 +1,54 @@
+{
+  "name": "fsrsdeck",
+  "version": "0.1.0",
+  "description": "Turn Markdown study notes into an offline FSRS-5 spaced-repetition flashcard studio, directed knowledge graph, mastery heatmap, and cloze quizzer.",
+  "type": "module",
+  "bin": {
+    "fsrsdeck": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/fsrsdeck.test.mjs",
+    "demo": "node dist/cli.js --demo --html demo-studio.html --svg assets/hero-card.svg --badge assets/badge.svg",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "fsrs",
+    "spaced-repetition",
+    "flashcards",
+    "markdown",
+    "knowledge-graph",
+    "anki",
+    "cloze",
+    "study",
+    "offline-first",
+    "cli"
+  ],
+  "author": "yokelyaooooo <2521800398@qq.com>",
+  "license": "MIT",
+  "repository": "git+https://github.com/yokelyaooooo/fsrsdeck.git",
+  "homepage": "https://github.com/yokelyaooooo/fsrsdeck#readme",
+  "bugs": {
+    "url": "https://github.com/yokelyaooooo/fsrsdeck/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Pack and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & test
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build npm tarball & checksum
+        run: |
+          TARBALL=$(npm pack --silent)
+          echo "TARBALL=${TARBALL}" >> "$GITHUB_ENV"
+          sha256sum "${TARBALL}" > "${TARBALL}.sha256"
+
+      - name: Generate demo assets check
+        run: node dist/cli.js --demo --no-color --svg /tmp/hero-card.svg --badge /tmp/badge.svg
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ env.TARBALL }}
+            ${{ env.TARBALL }}.sha256
+
+      - name: Publish to npm (when NPM_TOKEN secret is configured)
+        if: env.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

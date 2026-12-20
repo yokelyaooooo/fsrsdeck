@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="209" height="24" viewBox="0 0 209 24" role="img" aria-label="fsrsdeck: 48 cards · 94% R">
+  <rect width="209" height="24" rx="5" fill="#181b20" />
+  <rect x="74" width="135" height="24" rx="5" fill="#2f6f5e" />
+  <rect x="74" width="6" height="24" fill="#2f6f5e" />
+  <circle cx="13" cy="12" r="3.5" fill="#d94832" />
+  <text x="22" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#f8f5ee">fsrsdeck</text>
+  <text x="141.5" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#fffdf8">48 cards · 94% R</text>
+</svg>
